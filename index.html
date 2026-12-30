@@ -59,7 +59,7 @@
 
   <!-- Minimal Top Nav -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b hairline">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <button onclick="switchView('home')" class="font-editorial text-xl font-medium tracking-tight text-ink">
         Yash Aggarwal
       </button>
@@ -83,7 +83,7 @@
   <!-- HOME / PROFILE VIEW -->
   <main id="view-home" class="view-section active">
     <!-- Hero -->
-    <section class="max-w-4xl mx-auto px-6 pt-16 pb-14">
+    <section class="max-w-6xl mx-auto px-6 pt-16 pb-14">
       <p class="text-xs uppercase tracking-widest text-trust font-medium mb-4">
         IIM Indore (PGP '28) · Upcoming Intern @ Accenture ATCI (Apr 2027)
       </p>
@@ -97,6 +97,9 @@
         different industries actually run—building toward a long-term pivot into entrepreneurship
         in finance, inspired by capital allocators like <strong class="text-ink font-medium">Warren Buffett</strong>
         and <strong class="text-ink font-medium">Charlie Munger</strong>.
+      </p>
+      <p class="text-sm text-muted mt-3">
+        Based in <strong class="text-ink font-medium">Indore &amp; Delhi, India</strong> — always happy to meet over coffee anytime.
       </p>
 
       <div class="flex flex-wrap items-center gap-3 mt-7">
@@ -125,10 +128,10 @@
 
     <!-- Work Experience -->
     <section class="border-t hairline bg-white">
-      <div class="max-w-4xl mx-auto px-6 py-14">
+      <div class="max-w-6xl mx-auto px-6 py-14">
         <div class="mb-8">
           <p class="text-xs uppercase tracking-widest text-trust font-medium">Experience</p>
-          <h2 class="text-3xl font-medium text-ink mt-1">Work & Upcoming</h2>
+          <h2 class="text-3xl font-medium text-ink mt-1">Work &amp; Upcoming</h2>
         </div>
 
         <div class="divide-y hairline">
@@ -177,7 +180,7 @@
               <h3 class="text-xl font-medium text-ink mt-0.5">Earlier Internships</h3>
             </div>
             <div class="sm:col-span-8 text-sm text-muted leading-relaxed space-y-2">
-              <p><strong class="text-ink font-medium">Jindal Steel & Power (IT Intern):</strong> Benchmarked 10+ rival sites, fixing 8 UX gaps across 4 screens.</p>
+              <p><strong class="text-ink font-medium">Jindal Steel &amp; Power (IT Intern):</strong> Benchmarked 10+ rival sites, fixing 8 UX gaps across 4 screens.</p>
               <p><strong class="text-ink font-medium">Vakildesk Technologies (Intern):</strong> Optimized 50GB+ datasets and cut manual pipeline effort by 15%.</p>
               <p><strong class="text-ink font-medium">Acciojob (Curriculum Intern):</strong> Authored 10 DSA modules and ran 500+ mock technical interviews.</p>
             </div>
@@ -188,15 +191,15 @@
 
     <!-- Projects & Research -->
     <section class="border-t hairline bg-paper">
-      <div class="max-w-4xl mx-auto px-6 py-14">
+      <div class="max-w-6xl mx-auto px-6 py-14">
         <div class="mb-8">
           <p class="text-xs uppercase tracking-widest text-trust font-medium">Selected Work</p>
-          <h2 class="text-3xl font-medium text-ink mt-1">Projects & Research</h2>
+          <h2 class="text-3xl font-medium text-ink mt-1">Projects &amp; Research</h2>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-6">
           <article class="bg-white border hairline rounded-lg p-5">
-            <p class="text-xs font-medium text-trust">Taylor & Francis · AICMT</p>
+            <p class="text-xs font-medium text-trust">Taylor &amp; Francis · AICMT</p>
             <h3 class="text-lg font-medium text-ink mt-1">Review of PV Cleaning Methods</h3>
             <p class="text-sm text-muted mt-2 leading-relaxed">
               Published review analyzing 10+ techniques—identifying up to 21% efficiency gains and 7% cost savings.
@@ -228,13 +231,16 @@
 
     <!-- Reach Out Form -->
     <section id="contact" class="border-t hairline bg-white">
-      <div class="max-w-4xl mx-auto px-6 py-14">
+      <div class="max-w-6xl mx-auto px-6 py-14">
         <div class="grid md:grid-cols-12 gap-8 items-start">
           <div class="md:col-span-5">
             <p class="text-xs uppercase tracking-widest text-trust font-medium">Reach Out</p>
             <h2 class="text-3xl font-medium text-ink mt-1">Say hello.</h2>
             <p class="text-sm text-muted mt-3 leading-relaxed">
               Whether it's a Founder’s Office project, an industry conversation, or just connecting over business and investing—drop a note.
+            </p>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Currently splitting time between <strong class="text-ink font-medium">Indore and Delhi, India</strong>—happy to meet over coffee anytime.
             </p>
           </div>
 
@@ -261,7 +267,7 @@
                 >
                   <option value="email">Email</option>
                   <option value="phone">Phone</option>
-                  <option value="both">Both Email & Phone</option>
+                  <option value="both">Both Email &amp; Phone</option>
                 </select>
               </div>
 
@@ -306,7 +312,7 @@
               <div class="flex flex-wrap gap-3 pt-1">
                 <button
                   type="submit"
-                  class="flex-1 min-w-[140px] bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-md hover:bg-trust transition-colors"
+                  class="flex-1 min-w-[140px] bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-md hover:bg-trust transition-colors disabled:opacity-60"
                 >
                   Send
                 </button>
@@ -318,9 +324,6 @@
                   Ping on WhatsApp
                 </button>
               </div>
-              <p class="text-[11px] text-muted">
-                Note: To keep your personal number private on WhatsApp, swap the WhatsApp Business / proxy link in the script when ready.
-              </p>
             </form>
           </div>
         </div>
@@ -329,11 +332,11 @@
   </main>
 
   <!-- BLOG / JOURNAL VIEW -->
-  <section id="view-blog" class="view-section max-w-4xl mx-auto px-6 py-16">
+  <section id="view-blog" class="view-section max-w-6xl mx-auto px-6 py-16">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b hairline">
       <div>
         <p class="text-xs uppercase tracking-widest text-trust font-medium">Weekly Writing</p>
-        <h1 class="text-4xl font-medium text-ink mt-1">Notes & Essays</h1>
+        <h1 class="text-4xl font-medium text-ink mt-1">Notes &amp; Essays</h1>
         <p class="text-sm text-muted mt-2 max-w-xl">
           Weekly reflections on how businesses operate, unit economics across industries, and capital allocation.
         </p>
@@ -353,7 +356,7 @@
       <article class="py-8">
         <p class="text-xs text-muted">December 2026 · Issue #01</p>
         <h2 class="text-2xl font-medium text-ink mt-1 hover:text-trust transition-colors">
-          <a href="#" onclick="return false;">What Manufacturing & Retail Taught Me About Capital Allocation</a>
+          <a href="#" onclick="return false;">What Manufacturing &amp; Retail Taught Me About Capital Allocation</a>
         </h2>
         <p class="text-sm text-muted leading-relaxed mt-2 max-w-2xl">
           Comparing working capital cycles, vendor negotiation leverage, and operational bottlenecks across Titan Biotech and Velvet Loft—and why seeing the floor matters before investing.
@@ -370,8 +373,8 @@
 
   <!-- Footer with Socials -->
   <footer class="border-t hairline bg-paper py-8">
-    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
-      <p>© 2026 Yash Aggarwal</p>
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p>© 2026 Yash Aggarwal · Indore &amp; Delhi, India</p>
       <div class="flex flex-wrap items-center gap-5">
         <a href="https://www.linkedin.com/in/yashaggarwal0509/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
         <a href="https://github.com/Yash5902" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
@@ -383,6 +386,56 @@
   </footer>
 
   <script>
+    function switchView(view) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+
+      document.getElementById('view-' + view).classList.add('active');
+      const tab = document.getElementById('tab-' + view);
+      if (tab) tab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleContactFields() {
+      const pref = document.getElementById('contactPreference').value;
+      const emailWrap = document.getElementById('emailFieldWrap');
+      const phoneWrap = document.getElementById('phoneFieldWrap');
+
+      emailWrap.classList.toggle('hidden', pref === 'phone');
+      phoneWrap.classList.toggle('hidden', pref === 'email');
+    }
+
+    function validateForm() {
+      const name = document.getElementById('senderName').value.trim();
+      const pref = document.getElementById('contactPreference').value;
+      const email = document.getElementById('senderEmail').value.trim();
+      const phone = document.getElementById('senderPhone').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const errorEl = document.getElementById('formError');
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const digitsOnly = phone.replace(/\D/g, '');
+
+      if (!name || !message) {
+        errorEl.textContent = 'Please enter your name and a message.';
+        errorEl.classList.remove('hidden');
+        return null;
+      }
+      if ((pref === 'email' || pref === 'both') && !emailRegex.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address (e.g., name@company.com).';
+        errorEl.classList.remove('hidden');
+        return null;
+      }
+      if ((pref === 'phone' || pref === 'both') && (digitsOnly.length < 10 || digitsOnly.length > 15)) {
+        errorEl.textContent = 'Please enter a valid phone number (10–15 digits).';
+        errorEl.classList.remove('hidden');
+        return null;
+      }
+
+      errorEl.classList.add('hidden');
+      return { name, pref, email, phone, message };
+    }
+
     document.getElementById('contactForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const data = validateForm();
@@ -397,20 +450,35 @@
       errorEl.classList.add('hidden');
       successEl.classList.add('hidden');
 
+      const payload = {
+        access_key: '984409f6-a0c7-4457-b5ef-2076153755ff',
+        subject: `Portfolio Inquiry from ${data.name}`,
+        from_name: data.name,
+        name: data.name,
+        contact_preference: data.pref,
+        email: data.email || undefined,
+        phone: data.phone || undefined,
+        message: data.message,
+      };
+
+      // If the sender provided an email, set replyto and request a CC copy
+      if (data.email) {
+        payload.replyto = data.email;
+        payload.cc = data.email;
+      }
+
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: '984409f6-a0c7-4457-b5ef-2076153755ff',
-            subject: `Portfolio Inquiry from ${data.name}`,
-            ...data
-          }),
+          body: JSON.stringify(payload),
         });
 
         const result = await res.json();
         if (result.success) {
-          successEl.textContent = 'Thanks for reaching out! Your message has been sent.';
+          successEl.textContent = data.email
+            ? 'Thanks for reaching out! Your message has been sent, and a copy has been requested for your inbox.'
+            : 'Thanks for reaching out! Your message has been sent.';
           successEl.classList.remove('hidden');
           this.reset();
           toggleContactFields();
@@ -431,7 +499,7 @@
       if (!data) return;
 
       const successEl = document.getElementById('formSuccess');
-      successEl.textContent = 'WhatsApp link ready — add your WhatsApp Business link or proxy URL in handleWhatsAppPing() to keep your personal number hidden.';
+      successEl.textContent = 'WhatsApp link is not configured yet—please use the Send button above.';
       successEl.classList.remove('hidden');
     }
   </script>
