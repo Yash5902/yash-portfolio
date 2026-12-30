@@ -383,74 +383,47 @@
   </footer>
 
   <script>
-    function switchView(view) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
-
-      document.getElementById('view-' + view).classList.add('active');
-      const tab = document.getElementById('tab-' + view);
-      if (tab) tab.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleContactFields() {
-      const pref = document.getElementById('contactPreference').value;
-      const emailWrap = document.getElementById('emailFieldWrap');
-      const phoneWrap = document.getElementById('phoneFieldWrap');
-
-      emailWrap.classList.toggle('hidden', pref === 'phone');
-      phoneWrap.classList.toggle('hidden', pref === 'email');
-    }
-
-    function validateForm() {
-      const name = document.getElementById('senderName').value.trim();
-      const pref = document.getElementById('contactPreference').value;
-      const email = document.getElementById('senderEmail').value.trim();
-      const phone = document.getElementById('senderPhone').value.trim();
-      const message = document.getElementById('senderMessage').value.trim();
-      const errorEl = document.getElementById('formError');
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-      const digitsOnly = phone.replace(/\D/g, '');
-
-      if (!name || !message) {
-        errorEl.textContent = 'Please enter your name and a message.';
-        errorEl.classList.remove('hidden');
-        return null;
-      }
-      if ((pref === 'email' || pref === 'both') && !emailRegex.test(email)) {
-        errorEl.textContent = 'Please enter a valid email address (e.g., name@company.com).';
-        errorEl.classList.remove('hidden');
-        return null;
-      }
-      if ((pref === 'phone' || pref === 'both') && (digitsOnly.length < 10 || digitsOnly.length > 15)) {
-        errorEl.textContent = 'Please enter a valid phone number (10–15 digits).';
-        errorEl.classList.remove('hidden');
-        return null;
-      }
-
-      errorEl.classList.add('hidden');
-      return { name, pref, email, phone, message };
-    }
-
     document.getElementById('contactForm').addEventListener('submit', async function (e) {
       e.preventDefault();
       const data = validateForm();
       if (!data) return;
 
       const successEl = document.getElementById('formSuccess');
-      successEl.textContent = 'Message validated and queued! (Connect a free Formspree URL in the fetch() line to receive emails directly.)';
-      successEl.classList.remove('hidden');
+      const errorEl = document.getElementById('formError');
+      const submitBtn = this.querySelector('button[type="submit"]');
 
-      /* To receive real email submissions without opening the user's email app:
-         1. Create a free form at https://formspree.io
-         2. Uncomment below and replace YOUR_FORM_ID:
-         await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-           body: JSON.stringify(data)
-         });
-      */
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      errorEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '984409f6-a0c7-4457-b5ef-2076153755ff',
+            subject: `Portfolio Inquiry from ${data.name}`,
+            ...data
+          }),
+        });
+
+        const result = await res.json();
+        if (result.success) {
+          successEl.textContent = 'Thanks for reaching out! Your message has been sent.';
+          successEl.classList.remove('hidden');
+          this.reset();
+          toggleContactFields();
+        } else {
+          throw new Error(result.message || 'Submission failed');
+        }
+      } catch (err) {
+        errorEl.textContent = 'Could not send right now. Please try again shortly or use WhatsApp.';
+        errorEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send';
+      }
     });
 
     function handleWhatsAppPing() {
