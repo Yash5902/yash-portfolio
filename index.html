@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yash Aggarwal — Founder's Office, Strategy & Operations</title>
+  <title>Yash Aggarwal — Strategy, Operations & Finance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -43,504 +43,284 @@
     .hairline {
       border-color: #E2E8F0;
     }
-    .filter-btn.active {
-      background-color: #0F2540;
-      color: #FFFFFF;
-      border-color: #0F2540;
+    .nav-tab.active {
+      color: #0F2540;
+      font-weight: 500;
     }
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #briefModal, #briefModal * {
-        visibility: visible;
-      }
-      #briefModal {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: white !important;
-        padding: 0 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
     }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-trust/15 selection:text-ink">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b hairline no-print">
-    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-editorial text-xl font-semibold tracking-tight text-ink">
+  <!-- Minimal Top Nav -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b hairline">
+    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+      <button onclick="switchView('home')" class="font-editorial text-xl font-medium tracking-tight text-ink">
         Yash Aggarwal
-      </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-muted">
-        <a href="#experience" class="hover:text-ink transition-colors">Experience</a>
-        <a href="#research" class="hover:text-ink transition-colors">Research</a>
-        <a href="#education" class="hover:text-ink transition-colors">Education</a>
-        <a href="#leadership" class="hover:text-ink transition-colors">Leadership</a>
-        <a href="#contact" class="hover:text-trust font-medium text-ink transition-colors">Reach Out</a>
-      </nav>
-      <div class="flex items-center gap-3">
-        <button
-          onclick="openBrief()"
-          class="text-xs sm:text-sm font-medium border border-ink/20 px-3.5 py-1.5 rounded-md hover:border-ink hover:bg-white transition-colors"
-        >
-          Executive Brief
-        </button>
+      </button>
+
+      <nav class="flex items-center gap-6 text-sm text-muted">
+        <button onclick="switchView('home')" id="tab-home" class="nav-tab active hover:text-ink transition-colors">Profile</button>
+        <button onclick="switchView('blog')" id="tab-blog" class="nav-tab hover:text-ink transition-colors">Blog</button>
+        <a href="#contact" onclick="switchView('home')" class="hover:text-ink transition-colors hidden sm:inline">Contact</a>
         <a
-          href="#contact"
-          class="text-xs sm:text-sm font-medium bg-ink text-white px-3.5 py-1.5 rounded-md hover:bg-trust transition-colors"
+          href="./YashAggarwal_DBCB.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-medium bg-ink text-white px-3.5 py-1.5 rounded-md hover:bg-trust transition-colors"
         >
-          Contact
+          Resume (PDF)
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="max-w-5xl mx-auto px-6 pt-14 pb-16 md:pt-20 md:pb-20">
-      <div class="grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7 space-y-6">
-          <p class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-trust">
-            <span class="w-1.5 h-1.5 rounded-full bg-trust"></span>
-            Open to Remote Founder’s Office & Strategy Internships
-          </p>
-          <h1 class="text-4xl sm:text-5xl md:text-[3.35rem] leading-[1.08] font-medium text-ink tracking-tight">
-            Structured execution across <span class="italic">operations, analytics</span> & growth.
-          </h1>
-          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
-            PGP candidate at <strong class="text-ink font-medium">IIM Indore (2028)</strong> and
-            <strong class="text-ink font-medium">NSUT Delhi</strong> Electrical Engineering graduate (2024).
-            Previously drove IT, vendor strategy, and analytics across <strong class="text-ink font-medium">Velvet Loft Pvt Ltd</strong>
-            and <strong class="text-ink font-medium">Titan Biotech Ltd</strong>.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="#contact"
-              class="inline-flex items-center justify-center bg-ink text-white text-sm font-medium px-5 py-2.5 rounded-md hover:bg-trust transition-colors"
-            >
-              Send a Direct Inquiry
-            </a>
-            <button
-              onclick="openBrief()"
-              class="inline-flex items-center justify-center bg-white border hairline text-ink text-sm font-medium px-5 py-2.5 rounded-md hover:border-ink/40 transition-colors"
-            >
-              View 1-Page Summary
-            </button>
-          </div>
-        </div>
-        <div class="md:col-span-5">
-          <div class="relative rounded-lg overflow-hidden border hairline bg-white shadow-sm">
-            <img
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
-              alt="Clean modern workspace reflecting structured operations and clarity"
-              class="w-full h-64 sm:h-72 object-cover object-center"
-              onerror="this.style.display='none'"
-            />
-            <div class="p-4 border-t hairline flex items-center justify-between text-xs text-muted bg-white">
-              <span>IIM Indore · PGP 2026–28</span>
-              <span class="font-medium text-ink">Indore / New Delhi</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- HOME / PROFILE VIEW -->
+  <main id="view-home" class="view-section active">
+    <!-- Hero -->
+    <section class="max-w-4xl mx-auto px-6 pt-16 pb-14">
+      <p class="text-xs uppercase tracking-widest text-trust font-medium mb-4">
+        IIM Indore (PGP '28) · Upcoming Intern @ Accenture ATCI (Apr 2027)
+      </p>
+      <h1 class="text-4xl sm:text-5xl font-medium leading-[1.1] tracking-tight text-ink max-w-3xl">
+        Studying varied businesses first-hand, from <span class="italic">manufacturing to retail</span>.
+      </h1>
+      <p class="text-base text-muted leading-relaxed mt-5 max-w-2xl">
+        I work at the intersection of operations, analytics, and strategy. Having worked across
+        manufacturing (<strong class="text-ink font-medium">Titan Biotech</strong>) and retail
+        (<strong class="text-ink font-medium">Velvet Loft</strong>), I aim to keep learning how
+        different industries actually run—building toward a long-term pivot into entrepreneurship
+        in finance, inspired by capital allocators like <strong class="text-ink font-medium">Warren Buffett</strong>
+        and <strong class="text-ink font-medium">Charlie Munger</strong>.
+      </p>
 
-      <!-- Impact Metrics Strip -->
-      <div class="mt-14 pt-8 border-t hairline grid grid-cols-2 md:grid-cols-4 gap-8">
-        <div>
-          <p class="font-editorial text-3xl sm:text-4xl font-medium text-ink">₹3L+</p>
-          <p class="text-xs sm:text-sm text-muted mt-1">Sunk cost recovered via CRM deployment at Titan Biotech</p>
-        </div>
-        <div>
-          <p class="font-editorial text-3xl sm:text-4xl font-medium text-ink">~12%</p>
-          <p class="text-xs sm:text-sm text-muted mt-1">Cost savings & ~60% faster analysis via Excel models</p>
-        </div>
-        <div>
-          <p class="font-editorial text-3xl sm:text-4xl font-medium text-ink">85</p>
-          <p class="text-xs sm:text-sm text-muted mt-1">Users migrated with near-zero downtime at Velvet Loft</p>
-        </div>
-        <div>
-          <p class="font-editorial text-3xl sm:text-4xl font-medium text-ink">200+</p>
-          <p class="text-xs sm:text-sm text-muted mt-1">E-commerce SKUs configured reaching 20k+ customers</p>
-        </div>
+      <div class="flex flex-wrap items-center gap-3 mt-7">
+        <a
+          href="./YashAggarwal_DBCB.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-ink text-white text-sm font-medium px-4 py-2 rounded-md hover:bg-trust transition-colors"
+        >
+          View Resume PDF
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center bg-white border hairline text-ink text-sm font-medium px-4 py-2 rounded-md hover:border-ink/40 transition-colors"
+        >
+          Reach Out
+        </a>
+        <button
+          onclick="switchView('blog')"
+          class="inline-flex items-center text-sm text-muted hover:text-trust px-2 py-2 transition-colors"
+        >
+          Read Weekly Notes →
+        </button>
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="border-t hairline bg-white">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b hairline">
-          <div>
-            <p class="text-xs uppercase tracking-widest text-trust font-medium">Track Record</p>
-            <h2 class="text-3xl sm:text-4xl font-medium text-ink mt-1">Experience & Internships</h2>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterExp('all', this)" class="filter-btn active text-xs font-medium px-3 py-1.5 rounded-full border hairline transition-colors">All</button>
-            <button onclick="filterExp('fulltime', this)" class="filter-btn text-xs font-medium px-3 py-1.5 rounded-full border hairline text-muted hover:text-ink transition-colors">Full-Time</button>
-            <button onclick="filterExp('internship', this)" class="filter-btn text-xs font-medium px-3 py-1.5 rounded-full border hairline text-muted hover:text-ink transition-colors">Internships</button>
-          </div>
+    <!-- Work Experience -->
+    <section class="border-t hairline bg-white">
+      <div class="max-w-4xl mx-auto px-6 py-14">
+        <div class="mb-8">
+          <p class="text-xs uppercase tracking-widest text-trust font-medium">Experience</p>
+          <h2 class="text-3xl font-medium text-ink mt-1">Work & Upcoming</h2>
         </div>
 
-        <div class="divide-y hairline" id="expList">
-          <!-- Velvet Loft -->
-          <article class="exp-item py-8 grid md:grid-cols-12 gap-4" data-type="fulltime">
-            <div class="md:col-span-4">
-              <p class="text-xs uppercase tracking-wider text-muted font-medium">Mar 2026 – May 2026</p>
-              <h3 class="text-2xl font-medium text-ink mt-1">Velvet Loft Pvt Ltd</h3>
-              <p class="text-sm text-trust font-medium mt-0.5">Management Trainee</p>
+        <div class="divide-y hairline">
+          <!-- Accenture ATCI -->
+          <article class="py-6 grid sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-4">
+              <p class="text-xs font-medium text-trust uppercase tracking-wider">Starting Apr 2027 · Upcoming</p>
+              <h3 class="text-xl font-medium text-ink mt-0.5">Accenture ATCI</h3>
+              <p class="text-xs text-muted">Summer Intern</p>
             </div>
-            <div class="md:col-span-8">
-              <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-                <li>Evaluated 20+ third-party analytics vendors and shortlisted 3 viable solutions on cost, fit, and customer needs.</li>
-                <li>Orchestrated selection across 10+ digital API providers to launch the product catalogue for the jewellery segment.</li>
-                <li>Executed domain migration for 85 users with near-zero downtime, seamlessly transferring data and access privileges.</li>
-                <li>Configured a catalog for 200+ SKUs on e-commerce websites for campaigns reaching 20k+ online customers.</li>
-                <li>Designed 50+ question case-based tests across divisions, improving human capital screening and expediting hiring.</li>
-              </ul>
+            <div class="sm:col-span-8 text-sm text-muted leading-relaxed">
+              Joining Accenture Advanced Technology Centers in India (ATCI) for the summer internship cohort starting April 2027.
+            </div>
+          </article>
+
+          <!-- Velvet Loft -->
+          <article class="py-6 grid sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-4">
+              <p class="text-xs text-muted uppercase tracking-wider">Mar 2026 – May 2026</p>
+              <h3 class="text-xl font-medium text-ink mt-0.5">Velvet Loft Pvt Ltd</h3>
+              <p class="text-xs text-muted">Management Trainee · Retail</p>
+            </div>
+            <div class="sm:col-span-8 text-sm text-muted leading-relaxed space-y-1.5">
+              <p>Evaluated 20+ analytics vendors and 10+ API providers; migrated 85 users with near-zero downtime.</p>
+              <p>Configured 200+ e-commerce SKUs reaching 20k+ customers and designed 50+ case-based hiring tests.</p>
             </div>
           </article>
 
           <!-- Titan Biotech -->
-          <article class="exp-item py-8 grid md:grid-cols-12 gap-4" data-type="fulltime">
-            <div class="md:col-span-4">
-              <p class="text-xs uppercase tracking-wider text-muted font-medium">Dec 2024 – Aug 2025</p>
-              <h3 class="text-2xl font-medium text-ink mt-1">Titan Biotech Ltd</h3>
-              <p class="text-sm text-trust font-medium mt-0.5">Data Analyst</p>
+          <article class="py-6 grid sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-4">
+              <p class="text-xs text-muted uppercase tracking-wider">Dec 2024 – Aug 2025</p>
+              <h3 class="text-xl font-medium text-ink mt-0.5">Titan Biotech Ltd</h3>
+              <p class="text-xs text-muted">Data Analyst · Manufacturing</p>
             </div>
-            <div class="md:col-span-8">
-              <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-                <li>Led initiative to deploy a dormant CRM for a 12-member team, recovering ~₹3 lakh in sunk cost and optimizing resources.</li>
-                <li>Built query-based Excel models tracking quotes, driving ~12% cost savings and ~60% reduction in analysis time.</li>
-                <li>Tracked 20+ companies across global markets, supporting informed negotiations and ~5% cost savings on key items.</li>
-                <li>Assisted machinery sourcing for ~₹50 Cr topline growth, optimizing cost by benchmarking seller commercials.</li>
-                <li>Achieved ~7% higher website traffic in 4 months by leveraging a diagnostics platform to close critical SEO gaps.</li>
-                <li>Recommended 4 HRMS platforms to boost hiring, shrinking new hire attrition by ~5% and improving talent quality.</li>
-              </ul>
+            <div class="sm:col-span-8 text-sm text-muted leading-relaxed space-y-1.5">
+              <p>Recovered ~₹3L sunk cost deploying a dormant CRM; built Excel models saving ~12% cost and ~60% analysis time.</p>
+              <p>Assisted machinery sourcing for ~₹50 Cr topline growth, tracked 20+ global peers, and grew web traffic ~7%.</p>
             </div>
           </article>
 
-          <!-- Jindal Steel & Power -->
-          <article class="exp-item py-8 grid md:grid-cols-12 gap-4" data-type="internship">
-            <div class="md:col-span-4">
-              <p class="text-xs uppercase tracking-wider text-muted font-medium">Sep 2023 – Oct 2023</p>
-              <h3 class="text-2xl font-medium text-ink mt-1">Jindal Steel and Power</h3>
-              <p class="text-sm text-trust font-medium mt-0.5">IT Intern · Gurugram</p>
+          <!-- Prior Internships -->
+          <article class="py-6 grid sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-4">
+              <p class="text-xs text-muted uppercase tracking-wider">2022 – 2023</p>
+              <h3 class="text-xl font-medium text-ink mt-0.5">Earlier Internships</h3>
             </div>
-            <div class="md:col-span-8">
-              <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-                <li>Conducted competitive benchmarking across 10+ rival websites, identifying 8 noticeable UX gaps and recommending fixes.</li>
-                <li>Optimized 4 user screens and 5+ interactive components, minimizing user friction and drop-off rates.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Vakildesk -->
-          <article class="exp-item py-8 grid md:grid-cols-12 gap-4" data-type="internship">
-            <div class="md:col-span-4">
-              <p class="text-xs uppercase tracking-wider text-muted font-medium">May 2023 – Aug 2023</p>
-              <h3 class="text-2xl font-medium text-ink mt-1">Vakildesk Technologies</h3>
-              <p class="text-sm text-trust font-medium mt-0.5">Intern · New Delhi</p>
-            </div>
-            <div class="md:col-span-8">
-              <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-                <li>Optimized enterprise datasets over 50GB by assisting in sprint-driven database schema changes to scale core relational architecture.</li>
-                <li>Reduced manual effort by 15% by streamlining data pipelines end-to-end, improving turnaround time on recurring tasks.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Acciojob -->
-          <article class="exp-item py-8 grid md:grid-cols-12 gap-4" data-type="internship">
-            <div class="md:col-span-4">
-              <p class="text-xs uppercase tracking-wider text-muted font-medium">Aug 2022 – Oct 2022</p>
-              <h3 class="text-2xl font-medium text-ink mt-1">Acciojob</h3>
-              <p class="text-sm text-trust font-medium mt-0.5">Curriculum Content Intern · Remote</p>
-            </div>
-            <div class="md:col-span-8">
-              <ul class="space-y-2.5 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-                <li>Authored 10 comprehensive modules with study material and 5 online quizzes across fundamental DSA topics.</li>
-                <li>Conducted 500+ mock technical interviews for software development candidates, improving placement readiness.</li>
-              </ul>
+            <div class="sm:col-span-8 text-sm text-muted leading-relaxed space-y-2">
+              <p><strong class="text-ink font-medium">Jindal Steel & Power (IT Intern):</strong> Benchmarked 10+ rival sites, fixing 8 UX gaps across 4 screens.</p>
+              <p><strong class="text-ink font-medium">Vakildesk Technologies (Intern):</strong> Optimized 50GB+ datasets and cut manual pipeline effort by 15%.</p>
+              <p><strong class="text-ink font-medium">Acciojob (Curriculum Intern):</strong> Authored 10 DSA modules and ran 500+ mock technical interviews.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Research & Projects -->
-    <section id="research" class="border-t hairline bg-paper">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
-        <div class="mb-10">
-          <p class="text-xs uppercase tracking-widest text-trust font-medium">Published Work</p>
-          <h2 class="text-3xl sm:text-4xl font-medium text-ink mt-1">Projects & Research Papers</h2>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <article class="bg-white border hairline rounded-lg overflow-hidden flex flex-col">
-            <img
-              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80"
-              alt="Solar photovoltaic panels"
-              class="w-full h-44 object-cover"
-              onerror="this.style.display='none'"
-            />
-            <div class="p-6 flex-1 flex flex-col">
-              <div class="flex items-center justify-between text-xs text-muted mb-2">
-                <span class="font-medium text-trust">Taylor & Francis · AICMT</span>
-                <span>Apr 2023 – Jun 2024</span>
-              </div>
-              <h3 class="text-xl font-medium text-ink">Review of Various Photovoltaic Cleaning Methods</h3>
-              <p class="text-sm text-muted leading-relaxed mt-3">
-                Led a 4-member team to publish a review paper on PV cleaning at the AICMT Conference (Taylor & Francis).
-                Identified up to <strong class="text-ink font-medium">21% efficiency boost</strong> and
-                <strong class="text-ink font-medium">7% cost-saving potential</strong> across 10+ cleaning techniques.
-              </p>
-            </div>
-          </article>
-
-          <article class="bg-white border hairline rounded-lg overflow-hidden flex flex-col">
-            <img
-              src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"
-              alt="Electric vehicle charging station"
-              class="w-full h-44 object-cover"
-              onerror="this.style.display='none'"
-            />
-            <div class="p-6 flex-1 flex flex-col">
-              <div class="flex items-center justify-between text-xs text-muted mb-2">
-                <span class="font-medium text-trust">Academic Project · NSUT</span>
-                <span>Jan 2024 – May 2024</span>
-              </div>
-              <h3 class="text-xl font-medium text-ink">Integration of Solar PV for Off-Grid EV Charging</h3>
-              <p class="text-sm text-muted leading-relaxed mt-3">
-                Led a 4-person team analyzing solar PV-based off-grid EV charging systems and converter topologies.
-                Reviewed <strong class="text-ink font-medium">170+ research papers</strong> via Web of Science, IEEE & Scopus,
-                shortlisting 90+ for structured comparative analysis.
-              </p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Academic Honors -->
-    <section id="education" class="border-t hairline bg-white">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
-        <div class="grid md:grid-cols-12 gap-10">
-          <div class="md:col-span-6">
-            <p class="text-xs uppercase tracking-widest text-trust font-medium">Academics</p>
-            <h2 class="text-3xl font-medium text-ink mt-1 mb-6">Education</h2>
-            <div class="space-y-5">
-              <div class="pb-4 border-b hairline flex justify-between gap-4">
-                <div>
-                  <h3 class="text-lg font-medium text-ink">MBA (PGP)</h3>
-                  <p class="text-sm text-muted">Indian Institute of Management, Indore</p>
-                </div>
-                <span class="text-sm text-muted shrink-0">2026–28</span>
-              </div>
-              <div class="pb-4 border-b hairline flex justify-between gap-4">
-                <div>
-                  <h3 class="text-lg font-medium text-ink">B.Tech, Electrical Engineering</h3>
-                  <p class="text-sm text-muted">NSUT Delhi · Minor in Renewable Energy</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="text-sm font-medium text-ink">79.00%</p>
-                  <p class="text-xs text-muted">2024</p>
-                </div>
-              </div>
-              <div class="pb-4 border-b hairline flex justify-between gap-4">
-                <div>
-                  <h3 class="text-lg font-medium text-ink">Class XII (CBSE)</h3>
-                  <p class="text-sm text-muted">Delhi Public School, Mathura Road</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="text-sm font-medium text-ink">91.60%</p>
-                  <p class="text-xs text-muted">2020</p>
-                </div>
-              </div>
-              <div class="flex justify-between gap-4">
-                <div>
-                  <h3 class="text-lg font-medium text-ink">Class X (CBSE)</h3>
-                  <p class="text-sm text-muted">Manav Sthali School, New Delhi</p>
-                </div>
-                <div class="text-right shrink-0">
-                  <p class="text-sm font-medium text-ink">91.33%</p>
-                  <p class="text-xs text-muted">2018</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="md:col-span-6">
-            <p class="text-xs uppercase tracking-widest text-trust font-medium">Distinctions</p>
-            <h2 class="text-3xl font-medium text-ink mt-1 mb-6">Achievements & Certifications</h2>
-            <ul class="space-y-3 text-sm text-muted leading-relaxed list-disc pl-5 marker:text-trust/70">
-              <li><strong class="text-ink font-medium">97.38 percentile in JEE Mains</strong> — top 3% among 1M+ candidates nationwide (2020).</li>
-              <li><strong class="text-ink font-medium">SGPA 9.0+</strong> across 44 credits in core Engineering, Signal Processing & Renewable Energy.</li>
-              <li>Completed 5 courses in Energy Management, Smart Grid, Conservation & Audit for a <strong class="text-ink font-medium">Minor in Renewable Energy</strong>.</li>
-              <li><strong class="text-ink font-medium">Project Management for Managers</strong> certification, strengthening planning & execution discipline.</li>
-              <li><strong class="text-ink font-medium">Elite + Silver</strong> certification in Ethics in Engineering Practice.</li>
-              <li>A1 grades with 90+ marks in Maths, English & CS (Class XII) and Maths, English, Science & IT (Class X).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership & Outside Work -->
-    <section id="leadership" class="border-t hairline bg-paper">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
+    <!-- Projects & Research -->
+    <section class="border-t hairline bg-paper">
+      <div class="max-w-4xl mx-auto px-6 py-14">
         <div class="mb-8">
-          <p class="text-xs uppercase tracking-widest text-trust font-medium">Community & Interests</p>
-          <h2 class="text-3xl sm:text-4xl font-medium text-ink mt-1">Leadership & Beyond Work</h2>
+          <p class="text-xs uppercase tracking-widest text-trust font-medium">Selected Work</p>
+          <h2 class="text-3xl font-medium text-ink mt-1">Projects & Research</h2>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-white border hairline rounded-lg overflow-hidden">
-            <img
-              src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=800&q=80"
-              alt="Night sky astronomy"
-              class="w-full h-36 object-cover"
-              onerror="this.style.display='none'"
-            />
-            <div class="p-5">
-              <p class="text-xs text-trust font-medium">May 2022 – May 2023</p>
-              <h3 class="text-lg font-medium text-ink mt-1">President, Nakshatra Club of Astronomy</h3>
-              <p class="text-sm text-muted mt-2 leading-relaxed">
-                Led vendor negotiations across 3 events and secured ₹20,000 in external sponsorships through independent outreach.
-              </p>
-            </div>
-          </div>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <article class="bg-white border hairline rounded-lg p-5">
+            <p class="text-xs font-medium text-trust">Taylor & Francis · AICMT</p>
+            <h3 class="text-lg font-medium text-ink mt-1">Review of PV Cleaning Methods</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Published review analyzing 10+ techniques—identifying up to 21% efficiency gains and 7% cost savings.
+            </p>
+          </article>
 
-          <div class="bg-white border hairline rounded-lg p-5 flex flex-col justify-between">
-            <div>
-              <p class="text-xs text-trust font-medium">Apr 2016 – Mar 2017</p>
-              <h3 class="text-lg font-medium text-ink mt-1">Vice-Captain, School Football Team</h3>
-              <p class="text-sm text-muted mt-2 leading-relaxed">
-                Co-led a 16-member squad to the Zonal Competition finals, securing 2nd place among 8 competing regional teams.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t hairline">
-              <p class="text-xs font-medium text-ink">Social Service</p>
-              <p class="text-xs text-muted mt-1">Tutored underprivileged students in elementary mathematics.</p>
-            </div>
-          </div>
+          <article class="bg-white border hairline rounded-lg p-5">
+            <p class="text-xs font-medium text-trust">NSUT · Jan – May 2024</p>
+            <h3 class="text-lg font-medium text-ink mt-1">Solar PV Off-Grid EV Charging</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Reviewed 170+ papers (IEEE, Scopus, WoS) to benchmark off-grid EV charging architectures and converters.
+            </p>
+          </article>
+        </div>
 
-          <div class="bg-white border hairline rounded-lg p-5 flex flex-col justify-between">
-            <div>
-              <p class="text-xs text-trust font-medium">Cultural & Personal</p>
-              <h3 class="text-lg font-medium text-ink mt-1">Extra-Curriculars</h3>
-              <p class="text-sm text-muted mt-2 leading-relaxed">
-                Member of the Shiamak Davar Dance Club, performing in multiple stage productions and training programs.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t hairline">
-              <p class="text-xs font-medium text-ink">Interests</p>
-              <p class="text-xs text-muted mt-1">Football, cooking, travelling, chess, Rubik’s cube & astronomy.</p>
-            </div>
+        <!-- Minimal Education Strip (NSUT & IIM Indore only) -->
+        <div class="mt-12 pt-8 border-t hairline grid sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="font-medium text-ink">MBA (PGP) — IIM Indore</p>
+            <p class="text-xs text-muted mt-0.5">2026 – 2028</p>
+          </div>
+          <div>
+            <p class="font-medium text-ink">B.Tech, Electrical Engineering — NSUT Delhi</p>
+            <p class="text-xs text-muted mt-0.5">2020 – 2024 · Minor in Renewable Energy · 97.38%ile JEE Mains</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Direct Inquiry / Contact Section -->
+    <!-- Reach Out Form -->
     <section id="contact" class="border-t hairline bg-white">
-      <div class="max-w-5xl mx-auto px-6 py-16 md:py-20">
-        <div class="grid md:grid-cols-12 gap-10 items-start">
-          <div class="md:col-span-5 space-y-4">
+      <div class="max-w-4xl mx-auto px-6 py-14">
+        <div class="grid md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-5">
             <p class="text-xs uppercase tracking-widest text-trust font-medium">Reach Out</p>
-            <h2 class="text-3xl sm:text-4xl font-medium text-ink">Start a conversation.</h2>
-            <p class="text-sm text-muted leading-relaxed">
-              Looking for a remote Founder’s Office, Strategy, or Operations intern? Send your query below—choose
-              <strong class="text-ink font-medium">Email</strong> to launch a pre-filled message straight to my inbox, or
-              <strong class="text-ink font-medium">WhatsApp</strong> to ping my phone directly.
+            <h2 class="text-3xl font-medium text-ink mt-1">Say hello.</h2>
+            <p class="text-sm text-muted mt-3 leading-relaxed">
+              Whether it's a Founder’s Office project, an industry conversation, or just connecting over business and investing—drop a note.
             </p>
-            <div class="pt-4 space-y-2 text-sm text-muted border-t hairline">
-              <p>Email: <a href="mailto:yash.aggarwal0509@gmail.com" class="text-ink underline underline-offset-4 hover:text-trust">yash.aggarwal0509@gmail.com</a></p>
-              <p>Phone: <a href="tel:+918920972459" class="text-ink underline underline-offset-4 hover:text-trust">+91 8920972459</a></p>
-            </div>
           </div>
 
           <div class="md:col-span-7">
-            <form id="contactForm" class="bg-paper border hairline rounded-lg p-6 space-y-4" onsubmit="return false;">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="senderName" class="block text-xs font-medium text-ink mb-1">Your Name *</label>
-                  <input
-                    id="senderName"
-                    type="text"
-                    required
-                    placeholder="e.g., Rohan Mehta"
-                    class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
-                  />
-                </div>
-                <div>
-                  <label for="senderContact" class="block text-xs font-medium text-ink mb-1">Email or Phone *</label>
-                  <input
-                    id="senderContact"
-                    type="text"
-                    required
-                    placeholder="you@company.com"
-                    class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
-                  />
-                </div>
+            <form id="contactForm" class="bg-paper border hairline rounded-lg p-6 space-y-4">
+              <div>
+                <label for="senderName" class="block text-xs font-medium text-ink mb-1">Name *</label>
+                <input
+                  id="senderName"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Your full name"
+                  class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
+                />
               </div>
 
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="senderOrg" class="block text-xs font-medium text-ink mb-1">Company / Role</label>
-                  <input
-                    id="senderOrg"
-                    type="text"
-                    placeholder="Optional"
-                    class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
-                  />
-                </div>
-                <div>
-                  <label for="inquiryType" class="block text-xs font-medium text-ink mb-1">Inquiry Type</label>
-                  <select
-                    id="inquiryType"
-                    class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
-                  >
-                    <option>Remote Founder's Office Internship</option>
-                    <option>Strategy / Analytics Role</option>
-                    <option>General Networking / Collaboration</option>
-                  </select>
-                </div>
+              <div>
+                <label for="contactPreference" class="block text-xs font-medium text-ink mb-1">How should I reach you back? *</label>
+                <select
+                  id="contactPreference"
+                  onchange="toggleContactFields()"
+                  class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
+                >
+                  <option value="email">Email</option>
+                  <option value="phone">Phone</option>
+                  <option value="both">Both Email & Phone</option>
+                </select>
+              </div>
+
+              <div id="emailFieldWrap">
+                <label for="senderEmail" class="block text-xs font-medium text-ink mb-1">Email Address *</label>
+                <input
+                  id="senderEmail"
+                  name="email"
+                  type="email"
+                  placeholder="name@company.com"
+                  class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
+                />
+              </div>
+
+              <div id="phoneFieldWrap" class="hidden">
+                <label for="senderPhone" class="block text-xs font-medium text-ink mb-1">Phone Number *</label>
+                <input
+                  id="senderPhone"
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  placeholder="+91 9876543210"
+                  class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust"
+                />
               </div>
 
               <div>
                 <label for="senderMessage" class="block text-xs font-medium text-ink mb-1">Message *</label>
                 <textarea
                   id="senderMessage"
-                  rows="4"
+                  name="message"
+                  rows="3"
                   required
-                  placeholder="Share a quick note about the role, timeline, or how I can help..."
+                  placeholder="What would you like to discuss?"
                   class="w-full bg-white border hairline rounded-md px-3 py-2 text-sm focus:outline-none focus:border-trust resize-none"
                 ></textarea>
               </div>
 
+              <p id="formError" class="hidden text-xs font-medium text-red-600"></p>
+              <p id="formSuccess" class="hidden text-xs font-medium text-trust"></p>
+
               <div class="flex flex-wrap gap-3 pt-1">
                 <button
-                  type="button"
-                  onclick="sendEmail()"
-                  class="flex-1 min-w-[160px] bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-md hover:bg-trust transition-colors"
+                  type="submit"
+                  class="flex-1 min-w-[140px] bg-ink text-white text-sm font-medium px-4 py-2.5 rounded-md hover:bg-trust transition-colors"
                 >
-                  Send via Email App
+                  Send
                 </button>
                 <button
                   type="button"
-                  onclick="sendWhatsApp()"
+                  onclick="handleWhatsAppPing()"
                   class="flex-1 min-w-[160px] bg-white border border-ink/25 text-ink text-sm font-medium px-4 py-2.5 rounded-md hover:border-trust hover:text-trust transition-colors"
                 >
                   Ping on WhatsApp
                 </button>
               </div>
-
-              <p id="formFeedback" class="hidden text-xs font-medium text-trust pt-1"></p>
+              <p class="text-[11px] text-muted">
+                Note: To keep your personal number private on WhatsApp, swap the WhatsApp Business / proxy link in the script when ready.
+              </p>
             </form>
           </div>
         </div>
@@ -548,131 +328,138 @@
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t hairline bg-paper py-8 no-print">
-    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
-      <p>© 2026 Yash Aggarwal · IIM Indore PGP 2026–28</p>
-      <p>Built for clarity, trust & structured execution.</p>
+  <!-- BLOG / JOURNAL VIEW -->
+  <section id="view-blog" class="view-section max-w-4xl mx-auto px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b hairline">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-trust font-medium">Weekly Writing</p>
+        <h1 class="text-4xl font-medium text-ink mt-1">Notes & Essays</h1>
+        <p class="text-sm text-muted mt-2 max-w-xl">
+          Weekly reflections on how businesses operate, unit economics across industries, and capital allocation.
+        </p>
+      </div>
+      <a
+        href="https://substack.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-medium border border-ink/25 px-3.5 py-2 rounded-md hover:border-trust hover:text-trust transition-colors shrink-0"
+      >
+        Subscribe on Substack ↗
+      </a>
+    </div>
+
+    <div class="divide-y hairline mt-2">
+      <!-- Example Post Template: Duplicate this <article> block for each weekly post -->
+      <article class="py-8">
+        <p class="text-xs text-muted">December 2026 · Issue #01</p>
+        <h2 class="text-2xl font-medium text-ink mt-1 hover:text-trust transition-colors">
+          <a href="#" onclick="return false;">What Manufacturing & Retail Taught Me About Capital Allocation</a>
+        </h2>
+        <p class="text-sm text-muted leading-relaxed mt-2 max-w-2xl">
+          Comparing working capital cycles, vendor negotiation leverage, and operational bottlenecks across Titan Biotech and Velvet Loft—and why seeing the floor matters before investing.
+        </p>
+      </article>
+    </div>
+
+    <div class="mt-8">
+      <button onclick="switchView('home')" class="text-sm text-muted hover:text-ink transition-colors">
+        ← Back to Profile
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer with Socials -->
+  <footer class="border-t hairline bg-paper py-8">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p>© 2026 Yash Aggarwal</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://www.linkedin.com/in/yashaggarwal0509/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+        <a href="https://github.com/Yash5902" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://x.com/Yash00259" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">X / Twitter</a>
+        <a href="https://www.instagram.com/agarr_yash/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Instagram</a>
+        <a href="https://www.youtube.com/@MeYashAgarwal" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">YouTube</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Printable Executive Brief Modal -->
-  <div id="briefModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto">
-    <div class="max-w-2xl mx-auto bg-white border hairline rounded-lg shadow-xl p-6 sm:p-8">
-      <div class="flex items-start justify-between border-b hairline pb-4">
-        <div>
-          <h2 class="text-2xl font-medium text-ink">Yash Aggarwal — Executive Brief</h2>
-          <p class="text-xs text-muted mt-1">IIM Indore (PGP '28) · NSUT Delhi (B.Tech Electrical '24) · +91 8920972459 · yash.aggarwal0509@gmail.com</p>
-        </div>
-        <button onclick="closeBrief()" class="no-print text-muted hover:text-ink text-sm px-2 py-1">Close</button>
-      </div>
-      <div class="mt-5 space-y-4 text-sm text-muted leading-relaxed">
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-trust font-semibold mb-1">Core Focus</h3>
-          <p>Remote Founder’s Office, Strategy, Operations, and Analytics roles combining structured problem-solving with fast execution.</p>
-        </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-trust font-semibold mb-1">Key Experience</h3>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong class="text-ink">Velvet Loft Pvt Ltd (Mar–May 2026):</strong> Evaluated 20+ analytics vendors, orchestrated 10+ API selections, migrated 85 users with near-zero downtime, configured 200+ SKUs.</li>
-            <li><strong class="text-ink">Titan Biotech Ltd (Dec 2024–Aug 2025):</strong> Recovered ~₹3L sunk cost via CRM rollout, saved ~12% cost via Excel models, supported sourcing for ~₹50 Cr topline growth, lifted traffic ~7%.</li>
-            <li><strong class="text-ink">Internships:</strong> Jindal Steel and Power (UX benchmarking), Vakildesk (50GB+ datasets, 15% effort cut), Acciojob (500+ mock interviews).</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-trust font-semibold mb-1">Research & Leadership</h3>
-          <p>Published PV cleaning review at AICMT Conference (Taylor & Francis); JEE Mains 97.38 percentile; President, Nakshatra Astronomy Club.</p>
-        </div>
-      </div>
-      <div class="mt-6 pt-4 border-t hairline flex justify-end gap-3 no-print">
-        <button onclick="window.print()" class="bg-ink text-white text-xs font-medium px-4 py-2 rounded-md hover:bg-trust transition-colors">
-          Print / Save PDF
-        </button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    function filterExp(type, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        b.classList.remove('active');
-        b.classList.add('text-muted');
-      });
-      btn.classList.add('active');
-      btn.classList.remove('text-muted');
+    function switchView(view) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
 
-      document.querySelectorAll('.exp-item').forEach(item => {
-        item.style.display = (type === 'all' || item.dataset.type === type) ? '' : 'none';
-      });
+      document.getElementById('view-' + view).classList.add('active');
+      const tab = document.getElementById('tab-' + view);
+      if (tab) tab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openBrief() {
-      document.getElementById('briefModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+    function toggleContactFields() {
+      const pref = document.getElementById('contactPreference').value;
+      const emailWrap = document.getElementById('emailFieldWrap');
+      const phoneWrap = document.getElementById('phoneFieldWrap');
+
+      emailWrap.classList.toggle('hidden', pref === 'phone');
+      phoneWrap.classList.toggle('hidden', pref === 'email');
     }
 
-    function closeBrief() {
-      document.getElementById('briefModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function getFormValues() {
+    function validateForm() {
       const name = document.getElementById('senderName').value.trim();
-      const contact = document.getElementById('senderContact').value.trim();
-      const org = document.getElementById('senderOrg').value.trim();
-      const type = document.getElementById('inquiryType').value;
+      const pref = document.getElementById('contactPreference').value;
+      const email = document.getElementById('senderEmail').value.trim();
+      const phone = document.getElementById('senderPhone').value.trim();
       const message = document.getElementById('senderMessage').value.trim();
-      const feedback = document.getElementById('formFeedback');
+      const errorEl = document.getElementById('formError');
 
-      if (!name || !contact || !message) {
-        feedback.textContent = 'Please fill in your name, contact details, and a short message.';
-        feedback.classList.remove('hidden');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const digitsOnly = phone.replace(/\D/g, '');
+
+      if (!name || !message) {
+        errorEl.textContent = 'Please enter your name and a message.';
+        errorEl.classList.remove('hidden');
         return null;
       }
-      feedback.classList.add('hidden');
-      return { name, contact, org, type, message };
+      if ((pref === 'email' || pref === 'both') && !emailRegex.test(email)) {
+        errorEl.textContent = 'Please enter a valid email address (e.g., name@company.com).';
+        errorEl.classList.remove('hidden');
+        return null;
+      }
+      if ((pref === 'phone' || pref === 'both') && (digitsOnly.length < 10 || digitsOnly.length > 15)) {
+        errorEl.textContent = 'Please enter a valid phone number (10–15 digits).';
+        errorEl.classList.remove('hidden');
+        return null;
+      }
+
+      errorEl.classList.add('hidden');
+      return { name, pref, email, phone, message };
     }
 
-    function sendEmail() {
-      const data = getFormValues();
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const data = validateForm();
       if (!data) return;
 
-      const subject = `[Portfolio Inquiry] ${data.type} — ${data.name}`;
-      const body = [
-        `Name: ${data.name}`,
-        `Contact: ${data.contact}`,
-        data.org ? `Company / Role: ${data.org}` : null,
-        `Inquiry Type: ${data.type}`,
-        '',
-        data.message
-      ].filter(Boolean).join('\n');
+      const successEl = document.getElementById('formSuccess');
+      successEl.textContent = 'Message validated and queued! (Connect a free Formspree URL in the fetch() line to receive emails directly.)';
+      successEl.classList.remove('hidden');
 
-      const feedback = document.getElementById('formFeedback');
-      feedback.textContent = 'Opening your email client with the message pre-filled...';
-      feedback.classList.remove('hidden');
+      /* To receive real email submissions without opening the user's email app:
+         1. Create a free form at https://formspree.io
+         2. Uncomment below and replace YOUR_FORM_ID:
+         await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+           method: 'POST',
+           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+           body: JSON.stringify(data)
+         });
+      */
+    });
 
-      window.location.href = `mailto:yash.aggarwal0509@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-
-    function sendWhatsApp() {
-      const data = getFormValues();
+    function handleWhatsAppPing() {
+      const data = validateForm();
       if (!data) return;
 
-      const text = [
-        `Hi Yash, reaching out via your portfolio:`,
-        `Name: ${data.name}`,
-        `Contact: ${data.contact}`,
-        data.org ? `Company/Role: ${data.org}` : null,
-        `Topic: ${data.type}`,
-        '',
-        data.message
-      ].filter(Boolean).join('\n');
-
-      const feedback = document.getElementById('formFeedback');
-      feedback.textContent = 'Opening WhatsApp to send your message directly...';
-      feedback.classList.remove('hidden');
-
-      window.open(`https://wa.me/918920972459?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      const successEl = document.getElementById('formSuccess');
+      successEl.textContent = 'WhatsApp link ready — add your WhatsApp Business link or proxy URL in handleWhatsAppPing() to keep your personal number hidden.';
+      successEl.classList.remove('hidden');
     }
   </script>
 </body>
