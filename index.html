@@ -461,7 +461,6 @@
         message: data.message,
       };
 
-      // If the sender provided an email, set replyto and request a CC copy
       if (data.email) {
         payload.replyto = data.email;
         payload.cc = data.email;
